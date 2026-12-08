@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แนะนำตัว – นภัสสร ใจดี | เทพแห่งสายฟ้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --storm: #070b18;
+    --cloud: #111833;
+    --steel: #26335f;
+    --bolt: #ffd84a;
+    --bolt-deep: #ffb300;
+    --spark: #6cc6ff;
+    --ink: #eef1fb;
+    --muted: #9aa6c8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Sarabun", "Noto Sans Thai", sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -5%, #2b3c80 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 90% 60%, rgba(108,198,255,.10) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 5% 85%, rgba(255,216,74,.07) 0%, transparent 70%),
+      var(--storm);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---------- สายฟ้าแลบ ---------- */
+  .flash {
+    position: fixed; inset: 0; z-index: 50;
+    background: #e3f4ff; opacity: 0; pointer-events: none;
+  }
+  .flash.go { animation: flash 1s ease-out; }
+  @keyframes flash {
+    0% { opacity: 0; } 8% { opacity: .6; } 16% { opacity: .05; }
+    28% { opacity: .4; } 100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .flash.go { animation: none; } }
+
+  main { max-width: 800px; margin: 0 auto; padding: 56px 20px 72px; }
+
+  /* ---------- ส่วนหัว ---------- */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 48px 24px 40px;
+    margin-bottom: 36px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(38,51,95,.55), rgba(17,24,51,.85));
+    border: 1px solid var(--steel);
+    box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    overflow: hidden;
+  }
+  .hero::before { /* แสงสายฟ้าด้านหลัง */
+    content: ""; position: absolute; top: -40%; left: 50%;
+    width: 420px; height: 420px; transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(255,216,74,.22), transparent 65%);
+    pointer-events: none;
+  }
+  .avatar {
+    position: relative;
+    width: 136px; height: 136px; margin: 0 auto 20px;
+    border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    background: radial-gradient(circle at 50% 30%, #34447d, var(--cloud));
+    box-shadow: 0 0 0 3px var(--bolt), 0 0 40px rgba(255,216,74,.45), inset 0 0 24px rgba(108,198,255,.3);
+    display: grid; place-items: center;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .avatar:hover { transform: scale(1.05); box-shadow: 0 0 0 3px var(--bolt), 0 0 60px rgba(255,216,74,.7), inset 0 0 24px rgba(108,198,255,.4); }
+  .avatar:focus-visible { outline: 3px solid var(--spark); outline-offset: 6px; }
+  .avatar svg { width: 66px; height: 66px; fill: url(#boltGrad); filter: drop-shadow(0 0 10px rgba(255,216,74,.8)); }
+  h1, h2 { font-family: "Kanit", "Sarabun", sans-serif; line-height: 1.25; }
+  h1 {
+    font-size: clamp(2.1rem, 7vw, 3.4rem); font-weight: 800; margin: 0 0 6px;
+    background: linear-gradient(180deg, #fff6c8 0%, var(--bolt) 45%, var(--bolt-deep) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255,216,74,.35));
+  }
+  .role { color: var(--spark); font-weight: 700; font-size: 1.1rem; margin: 0; }
+  .tagline { color: var(--muted); margin: 10px auto 0; max-width: 34ch; }
+  .hint { color: var(--muted); font-size: .8rem; margin-top: 18px; }
+
+  /* ---------- สถิติ ---------- */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 36px; }
+  .stat {
+    text-align: center; padding: 18px 8px; border-radius: 14px;
+    background: var(--cloud); border: 1px solid var(--steel);
+  }
+  .stat b { display: block; font-family: "Kanit", sans-serif; font-size: 2rem; color: var(--bolt); line-height: 1.2; }
+  .stat span { color: var(--muted); font-size: .9rem; }
+
+  /* ---------- การ์ด ---------- */
+  section {
+    position: relative;
+    background: linear-gradient(160deg, rgba(38,51,95,.35), rgba(17,24,51,.9));
+    border: 1px solid var(--steel);
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+  }
+  section::before { /* เส้นแสงด้านบน */
+    content: ""; position: absolute; top: 0; left: 28px; right: 28px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--bolt), transparent);
+    opacity: .7;
+  }
+  h2 {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.3rem; font-weight: 700; margin: 0 0 14px; color: var(--spark);
+  }
+  h2 svg { width: 20px; height: 20px; fill: var(--bolt); flex: none; }
+  p { margin: 0; }
+
+  dl { display: grid; grid-template-columns: 8rem 1fr; gap: 8px 16px; margin: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+
+  /* ---------- ทักษะ ---------- */
+  .skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .skill-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 500; }
+  .skill-head span:last-child { color: var(--muted); }
+  .bar { height: 8px; border-radius: 99px; background: #1b2548; overflow: hidden; }
+  .bar i {
+    display: block; height: 100%; width: 0; border-radius: 99px;
+    background: linear-gradient(90deg, var(--spark), var(--bolt));
+    box-shadow: 0 0 12px rgba(255,216,74,.5);
+    transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+  }
+
+  /* ---------- ไทม์ไลน์ ---------- */
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(var(--bolt), var(--spark));
+  }
+  .timeline li { position: relative; margin-bottom: 20px; }
+  .timeline li:last-child { margin-bottom: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -28px; top: 7px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--storm); border: 3px solid var(--bolt);
+    box-shadow: 0 0 12px rgba(255,216,74,.6);
+  }
+  .timeline b { display: block; }
+  .timeline span { color: var(--muted); font-size: .95rem; }
+
+  /* ---------- งานอดิเรก ---------- */
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .tags li {
+    padding: 4px 16px; border-radius: 999px;
+    border: 1px solid var(--spark); color: var(--spark);
+    background: rgba(108,198,255,.08);
+  }
+
+  a { color: var(--bolt); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--spark); outline-offset: 3px; border-radius: 4px; }
+  footer { color: var(--muted); font-size: .9rem; text-align: center; margin-top: 32px; }
+
+  @media (max-width: 520px) {
+    body { font-size: 17px; }
+    .hero { padding: 36px 16px 30px; }
+    dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 10px; }
+    section { padding: 22px 18px; }
+    .stat b { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="boltGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6c8"/>
+      <stop offset="1" stop-color="#ffb300"/>
+    </linearGradient>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13.5 1 4 13.5h6L8.5 23 20 9.5h-6.5L13.5 1z"/></symbol>
+  </defs>
+</svg>
+
+<main>
+  <header class="hero">
+    <button class="avatar" id="avatar" aria-label="เรียกสายฟ้า">
+      <svg viewBox="0 0 24 24"><use href="#bolt"/></svg>
+    </button>
+    <h1>เทพแห่งสายฟ้า นภัสสร</h1>
+    <p class="role">นักออกแบบเว็บไซต์ · เชียงใหม่</p>
+    <p class="tagline">ตีเว็บให้เร็วเหมือนสายฟ้า ใช้ง่าย และอ่านสบายตาบนมือถือ</p>
+    <p class="hint">ลองกดที่สายฟ้าดูสิ</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>5+</b><span>ปีประสบการณ์</span></div>
+    <div class="stat"><b>40</b><span>โปรเจกต์ที่ทำ</span></div>
+    <div class="stat"><b>25</b><span>ลูกค้าประจำ</span></div>
+  </div>
+
+  <section>
+    <h2><svg><use href="#bolt"/></svg>ข้อมูลทั่วไป</h2>
+    <dl>
+      <dt>ชื่อเต็ม</dt><dd>นภัสสร ใจดี</dd>
+      <dt>ฉายา</dt><dd>เทพแห่งสายฟ้า</dd>
+      <dt>อายุ</dt><dd>27 ปี</dd>
+      <dt>ที่อยู่</dt><dd>เชียงใหม่ ประเทศไทย</dd>
+      <dt>อีเมล</dt><dd><a href="mailto:namsai@example.com">namsai@example.com</a></dd>
+      <dt>โทร</dt><dd>081-234-5678</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2><svg><use href="#bolt"/></svg>เกี่ยวกับฉัน</h2>
+    <p>ฉันทำงานด้านออกแบบและพัฒนาเว็บมา 5 ปี เริ่มจากการทำเว็บให้ร้านกาแฟของเพื่อน จนตอนนี้รับงานให้ร้านค้าและธุรกิจขนาดเล็กหลายแห่ง วันหยุดชอบเดินป่า ถ่ายรูป และออกไปดูพายุฝนฟ้าคะนองจากที่ปลอดภัย</p>
+  </section>
+
+  <section>
+    <h2><svg><use href="#bolt"/></svg>ทักษะ</h2>
+    <ul class="skills">
+      <li><div class="skill-head"><span>HTML &amp; CSS</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></li>
+      <li><div class="skill-head"><span>JavaScript</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></li>
+      <li><div class="skill-head"><span>ออกแบบ UI (Figma)</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></li>
+      <li><div class="skill-head"><span>เขียนคอนเทนต์</span><span>75%</span></div><div class="bar"><i data-w="75"></i></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><svg><use href="#bolt"/></svg>ประสบการณ์และการศึกษา</h2>
+    <ul class="timeline">
+      <li><b>นักออกแบบเว็บไซต์อิสระ</b><span>2565 – ปัจจุบัน</span></li>
+      <li><b>นักพัฒนาเว็บ บริษัทตัวอย่างดิจิทัล จำกัด</b><span>2562 – 2565</span></li>
+      <li><b>วิทยาการคอมพิวเตอร์ มหาวิทยาลัยตัวอย่าง</b><span>จบการศึกษา 2562</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><svg><use href="#bolt"/></svg>งานอดิเรก</h2>
+    <ul class="tags">
+      <li>เดินป่า</li><li>ถ่ายภาพ</li><li>ดูพายุ</li><li>อ่านนิยายสืบสวน</li>
+    </ul>
+  </section>
+
+  <footer>ข้อมูลทั้งหมดในหน้านี้เป็นข้อมูลสมมติเพื่อใช้เป็นตัวอย่าง</footer>
+</main>
+
+<script>
+  const flash = document.getElementById('flash');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function strike() {
+    if (reduce) return;
+    flash.classList.remove('go');
+    void flash.offsetWidth;          // รีเซ็ตแอนิเมชัน
+    flash.classList.add('go');
+  }
+
+  // สายฟ้าแลบตอนเปิดหน้า และเมื่อกดที่ไอคอน
+  window.addEventListener('load', () => setTimeout(strike, 300));
+  document.getElementById('avatar').addEventListener('click', strike);
+
+  // แถบทักษะขยายเมื่อเลื่อนมาถึง
+  const bars = document.querySelectorAll('.bar i');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.w + '%';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  bars.forEach(b => io.observe(b));
+</script>
+</body>
+</html>

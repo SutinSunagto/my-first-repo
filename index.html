@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำตัวเอง - ธีมทอร์ เทพแห่งสายฟ้า</title>
+    <!-- ฟอนต์ภาษาไทยจาก Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%, #030508 100%);
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* เอฟเฟกต์แสงฟ้าแลบทั่วหน้าจอ */
+        .lightning-flash {
+            position: fixed;
+            inset: 0;
+            background: rgba(125, 211, 252, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 99;
+            transition: opacity 0.1s ease-out;
+        }
+
+        .lightning-flash.active {
+            opacity: 1;
+        }
+
+        @keyframes thunderGlow {
+            0%, 100% {
+                box-shadow: 0 0 25px rgba(56, 189, 248, 0.25), 0 0 60px rgba(2, 132, 199, 0.15);
+            }
+            50% {
+                box-shadow: 0 0 38px rgba(56, 189, 248, 0.5), 0 0 80px rgba(14, 165, 233, 0.3);
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg, #131c2e 0%, #0f172a 100%);
+            max-width: 550px;
+            width: 100%;
+            border-radius: 18px;
+            border: 1px solid rgba(251, 191, 36, 0.45); /* ขอบสีทองสไตล์แอสการ์ด */
+            animation: thunderGlow 4s infinite ease-in-out;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, #090d16 0%, #1d4ed8 55%, #0284c7 100%);
+            height: 135px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid #fbbf24;
+        }
+
+        /* ลายสายฟ้าประดับแบนเนอร์ */
+        .banner-bolts {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.35;
+        }
+
+        .profile-img {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            border: 4px solid #38bdf8;
+            background: radial-gradient(circle, #1e3a8a 0%, #0f172a 80%);
+            margin: -58px auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.75), inset 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        .content {
+            padding: 0 30px 30px;
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #f8fafc;
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: #fbbf24;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+
+        .bio {
+            font-size: 0.95rem;
+            line-height: 1.75;
+            color: #cbd5e1;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fbbf24;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            background-color: rgba(56, 189, 248, 0.12);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.25s ease;
+        }
+
+        .tag:hover {
+            background-color: rgba(56, 189, 248, 0.25);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .contact-box {
+            background-color: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-left: 4px solid #38bdf8;
+            border-radius: 12px;
+            padding: 15px 18px;
+            font-size: 0.9rem;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .contact-box p {
+            margin: 6px 0;
+            color: #e2e8f0;
+        }
+
+        .contact-box span {
+            font-weight: 600;
+            color: #fbbf24;
+        }
+
+        .thunder-btn {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #090d16;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .thunder-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 24px rgba(125, 211, 252, 0.85);
+        }
+
+        .thunder-btn:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lightning-flash" id="flashOverlay"></div>
+
+    <div class="card">
+        <!-- แถบพายุและสายฟ้าด้านบน -->
+        <div class="header-banner">
+            <svg class="banner-bolts" viewBox="0 0 550 135" fill="none">
+                <path d="M90 0 L70 55 L105 55 L75 135" stroke="#7dd3fc" stroke-width="2.5"/>
+                <path d="M460 0 L485 48 L450 48 L475 135" stroke="#7dd3fc" stroke-width="2.5"/>
+                <path d="M275 0 L260 40 L285 40 L268 95" stroke="#fbbf24" stroke-width="1.5" opacity="0.7"/>
+            </svg>
+        </div>
+
+        <!-- ไอคอนค้อนโยเนียร์ (Mjolnir) -->
+        <div class="profile-img">
+            <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+                <!-- สายฟ้าประกอบด้านหลัง -->
+                <path d="M18 10 L10 28 H20 L14 44" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 12 L54 26 H44 L50 42" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- หัวค้อนโยเนียร์ -->
+                <rect x="16" y="16" width="32" height="20" rx="3" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
+                <path d="M21 16 V36 M43 16 V36" stroke="#475569" stroke-width="2"/>
+                <circle cx="32" cy="26" r="3" fill="#38bdf8"/>
+                <!-- ด้ามจับค้อน -->
+                <rect x="29" y="36" width="6" height="18" rx="1.5" fill="#92400e" stroke="#fbbf24" stroke-width="1.5"/>
+                <path d="M29 41 H35 M29 46 H35 M29 51 H35" stroke="#fbbf24" stroke-width="1.2"/>
+            </svg>
+        </div>
+
+        <div class="content">
+            <!-- ชื่อและฉายา (ข้อมูลสมมติ) -->
+            <h1>นายธนากร แสงทอง (ภูมิ)</h1>
+            <p class="subtitle">⚡ นักพัฒนาสายไอที &amp; ผู้ถือครองค้อนโยเนียร์แห่งโลกโค้ด</p>
+
+            <!-- ข้อความแนะนำตัว -->
+            <p class="bio">
+                สวัสดีครับ! ผมชื่อภูมิ ผู้หลงใหลในพลังแห่งเทคโนโลยีและการสร้างสรรค์เว็บไซต์ 
+                เวลาว่างชอบฝึกฝนสกิลเขียนโค้ดดุจสายฟ้าฟาด ถ่ายภาพท้องฟ้าก่อนพายุเข้า และฟังเพลงซาวด์แทร็กสุดอลังการ
+            </p>
+
+            <!-- ความสนใจ / งานอดิเรก -->
+            <div class="section-title">พลังและความสนใจ</div>
+            <div class="tags">
+                <span class="tag">⚡ เขียนเว็บ HTML/CSS</span>
+                <span class="tag">🔨 สร้างโปรเจกต์ใหม่</span>
+                <span class="tag">📸 ถ่ายภาพท้องฟ้า</span>
+                <span class="tag">🎮 เล่นเกม</span>
+                <span class="tag">🌩️ ฟังเพลงชิลล์ๆ</span>
+            </div>
+
+            <!-- ข้อมูลติดต่อ (ข้อมูลสมมติ) -->
+            <div class="contact-box">
+                <p><span>อีเมล:</span> phoom.asgard@example.com</p>
+                <p><span>เบอร์โทร:</span> 080-123-4567</p>
+                <p><span>GitHub:</span> github.com/phoom-thunderdev</p>
+            </div>
+
+            <!-- ปุ่มลูกเล่นเรียกสายฟ้า -->
+            <button class="thunder-btn" onclick="summonLightning()">⚡ เรียกพลังสายฟ้า</button>
+        </div>
+    </div>
+
+    <script>
+        function summonLightning() {
+            const flash = document.getElementById('flashOverlay');
+            flash.classList.add('active');
+            setTimeout(() => flash.classList.remove('active'), 110);
+            setTimeout(() => flash.classList.add('active'), 190);
+            setTimeout(() => flash.classList.remove('active'), 320);
+        }
+    </script>
+
+</body>
+</html>
